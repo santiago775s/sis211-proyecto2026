@@ -17,6 +17,10 @@ def main():
     biblioteca.registrar_socio("S3", "Marta")
 
     isbn = "978-0-262-03384-8"
+    biblioteca.relacionar_libros(isbn, "978-0-13-110362-7")
+    relacionados = biblioteca.recomendar_libros(isbn)
+    print("Lecturas relacionadas:", [libro.titulo for libro in relacionados])
+
     biblioteca.prestar(isbn, "S1")
     biblioteca.reservar(isbn, "S2")
     biblioteca.reservar(isbn, "S3")

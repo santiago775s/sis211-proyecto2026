@@ -45,14 +45,30 @@ Caso límite v2 (vacío o no encontrado):
 
 Pruebas: `python -m unittest discover -s tests -v`. Las de v2 están en `tests/test_v2_catalogo.py`.
 
+## Mapa v3 (branch `v3`, grafo en un flujo nuevo)
+
+Dominio: sistema de biblioteca (el mismo de v2). Estructura nueva: **grafo no dirigido**.
+
+| Flujo nuevo | Qué llega / sale / se busca | Familia | La uso porque… |
+| --- | --- | --- | --- |
+| Recomendar lecturas relacionadas con un libro | Se selecciona un ISBN y se devuelven los libros conectados como relacionados | Grafo (lista de adyacencia) | un libro puede relacionarse con varios otros y cada relación se recorre en ambos sentidos; no existe un único padre ni una jerarquía. |
+
+Código: `src/grafo_libros.py` (`GrafoLibros`), integrado en `Biblioteca.relacionar_libros()` y `Biblioteca.recomendar_libros()`. Al registrar un libro se agrega un vértice; relacionar dos ISBN agrega una arista en ambas listas de adyacencia.
+
+Caso límite v3:
+
+> - Libro aislado: `recomendar_libros("333")` devuelve una lista vacía si el libro no tiene relaciones.
+> - Relacionar un libro consigo mismo se rechaza con `ValueError`.
+
+Pruebas v3: `tests/test_v3_grafo_libros.py`. Ejecutar toda la suite con `python -m unittest discover -s tests -v`.
+
 ## Carpetas
 
 - `src/` — clases del dominio (POO).
-- `tests/` — casos límite de v1 y de v2.
+- `tests/` — casos límite de v1, v2 y v3.
 
 ## Alcance
 
 - v1: clases en `.py` (POO). Entrega Moodle: **2026-10-07 23:59**.
-- Este README **no** sustituye la tarea de Moodle.
 - v2: branch `v2`, creada desde `v1`. Entrega Moodle: **2026-11-04 23:59**.
-- v3: otra branch, más adelante, a partir de `v2`.
+- v3: branch `v3`, creada desde `v2`; conserva los cambios de v2 y agrega un grafo.

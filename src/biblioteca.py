@@ -1,4 +1,5 @@
 from .arbol_titulos import ArbolTitulos
+from .grafo_libros import GrafoLibros
 from .libro import Libro
 from .socio import Socio
 
@@ -8,6 +9,7 @@ class Biblioteca:
         self.libros = {}
         self.socios = {}
         self.catalogo = ArbolTitulos()
+        self.grafo_libros = GrafoLibros()
 
     def registrar_libro(self, isbn, titulo, autor):
         if isbn in self.libros:
@@ -15,6 +17,7 @@ class Biblioteca:
         libro = Libro(isbn, titulo, autor)
         self.libros[isbn] = libro
         self.catalogo.insertar(libro)
+        self.grafo_libros.agregar_libro(isbn)
         return libro
 
     def registrar_socio(self, id_socio, nombre):
@@ -32,6 +35,18 @@ class Biblioteca:
 
     def buscar_por_titulo(self, titulo):
         return self.catalogo.buscar_por_titulo(titulo)
+
+    def relacionar_libros(self, isbn, isbn_relacionado):
+        self._obtener_libro(isbn)
+        self._obtener_libro(isbn_relacionado)
+        self.grafo_libros.relacionar(isbn, isbn_relacionado)
+
+    def recomendar_libros(self, isbn):
+        self._obtener_libro(isbn)
+        return [
+            self.libros[isbn_relacionado]
+            for isbn_relacionado in self.grafo_libros.relacionados(isbn)
+        ]
 
     def prestar(self, isbn, id_socio):
         libro = self._obtener_libro(isbn)
