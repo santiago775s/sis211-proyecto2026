@@ -17,6 +17,10 @@ def main():
     biblioteca.registrar_socio("S3", "Marta")
 
     isbn = "978-0-262-03384-8"
+    biblioteca.relacionar_libros(isbn, "978-0-13-110362-7")
+    relacionados = biblioteca.recomendar_libros(isbn)
+    print("Lecturas relacionadas:", [libro.titulo for libro in relacionados])
+
     biblioteca.prestar(isbn, "S1")
     biblioteca.reservar(isbn, "S2")
     biblioteca.reservar(isbn, "S3")
@@ -32,6 +36,16 @@ def main():
 
     historial = biblioteca.historial_de_socio("S1")
     print("Historial de S1:", historial if historial else "No hay préstamos")
+
+    print("Catálogo ordenado por título:")
+    for libro in biblioteca.catalogo_ordenado():
+        print("  ", libro)
+
+    encontrados = biblioteca.buscar_por_titulo("Introduction to Algorithms")
+    print("Búsqueda por título:", [str(l) for l in encontrados] if encontrados else "Título no encontrado")
+
+    encontrados = biblioteca.buscar_por_titulo("Título inexistente")
+    print("Búsqueda por título inexistente:", [str(l) for l in encontrados] if encontrados else "Título no encontrado")
 
 
 if __name__ == "__main__":
